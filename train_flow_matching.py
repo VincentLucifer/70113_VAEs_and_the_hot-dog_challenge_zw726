@@ -20,6 +20,7 @@ VAE is then dropped so it does not sit in memory during the fit.
 import argparse
 import copy
 import os
+import time
 
 import torch
 import torch.nn.functional as F
@@ -41,11 +42,32 @@ def ot_pair(z0, z1):
     return z1[torch.as_tensor(col, device=z1.device)]
 
 
+_RUN_LOG = None
+
+
+def log(msg):
+    """One timestamped line on stdout and, once opened, in this run's own file."""
+    line = time.strftime("%Y-%m-%d %H:%M:%S") + "  " + msg
+    print(line, flush=True)
+    if _RUN_LOG is not None:
+        _RUN_LOG.write(line + "\n")
+        _RUN_LOG.flush()
+
+
+def open_run_log():
+    global _RUN_LOG
+    os.makedirs("logs", exist_ok=True)
+    path = time.strftime("logs/flow_%Y%m%d_%H%M%S.log")
+    _RUN_LOG = open(path, "a", buffering=1)
+    log(f"run log {path}")
+    return path
+
+
 def load_latents(args, dev):
     """Encode the training images once. The cache lets a later run skip the VAE."""
     if args.latent_cache and os.path.exists(args.latent_cache):
         lats = torch.load(args.latent_cache, map_location="cpu")
-        print(f"loaded {args.latent_cache}", flush=True)
+        log(f"loaded {args.latent_cache}")
         return lats
 
     vae = load_vae(dev)
@@ -54,7 +76,7 @@ def load_latents(args, dev):
     workers = 0 if os.name == "nt" else 2
     dl = DataLoader(ds, batch_size=args.encode_batch, shuffle=False, num_workers=workers)
     lats = []
-    print("encoding dataset to latents...", flush=True)
+    log("encoding dataset to latents...")
     for batch in dl:
         x = batch[0] if isinstance(batch, (list, tuple)) else batch
         lats.append(encode(vae, x.to(dev)).cpu())
@@ -65,7 +87,7 @@ def load_latents(args, dev):
     if args.latent_cache:
         os.makedirs(os.path.dirname(args.latent_cache) or ".", exist_ok=True)
         torch.save(lats, args.latent_cache)
-        print(f"saved {args.latent_cache}", flush=True)
+        log(f"saved {args.latent_cache}")
     return lats
 
 
@@ -82,13 +104,18 @@ def main():
     ap.add_argument("--data-root", default="./_data")
     ap.add_argument("--latent-cache", default="./_data/sd2_latents_train.pt")
     ap.add_argument("--out", default="checkpoint.pt")
+    ap.add_argument("--save-every", type=int, default=2000,
+                    help="write a usable checkpoint this often, so a disconnect keeps the latest weights")
+    ap.add_argument("--resume", default="",
+                    help="resume from a checkpoint written by --save-every (model, EMA, optimiser, step)")
     args = ap.parse_args()
+    open_run_log()
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"training on {dev}: steps={args.steps} batch={args.batch} base={args.base} ot={args.ot}", flush=True)
+    log(f"training on {dev}: steps={args.steps} batch={args.batch} base={args.base} ot={args.ot}")
 
     lats = load_latents(args, dev)
-    print(f"latents: {tuple(lats.shape)}", flush=True)
+    log(f"latents: {tuple(lats.shape)}")
 
     # --- train ---
     model = UNet(base=args.base).to(dev)
@@ -98,10 +125,39 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
     N = lats.shape[0]
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"unet parameters: {n_params}", flush=True)
-    model.train()
+    log(f"unet parameters: {n_params}")
+    start_step = 0
     loss_ema = None
-    for step in range(args.steps):
+    if args.resume:
+        ck = torch.load(args.resume, map_location=dev)
+        model.load_state_dict(ck["model"])
+        ema_model.load_state_dict(ck["ema_state_dict"])
+        opt.load_state_dict(ck["opt"])
+        start_step = int(ck["step"]) + 1
+        loss_ema = ck.get("loss_ema")
+        log(f"resumed from {args.resume} at step {start_step}")
+    model.train()
+
+    def save_both(step, loss_value):
+        payload = {
+            "ema_state_dict": ema_model.state_dict(),
+            "model": model.state_dict(),
+            "opt": opt.state_dict(),
+            "step": step,
+            "loss_ema": loss_value,
+            "base": args.base,
+            "steps": args.steps,
+            "batch": args.batch,
+            "lr": args.lr,
+            "ema": args.ema,
+            "ot": bool(args.ot),
+        }
+        tmp = args.out + ".tmp"
+        torch.save(payload, tmp)
+        os.replace(tmp, args.out)
+        log(f"saved {args.out} at step {step}")
+
+    for step in range(start_step, args.steps):
         idx = torch.randint(0, N, (args.batch,))
         z0 = lats[idx].to(dev)                      # data
         z1 = torch.randn_like(z0)                   # noise
@@ -123,18 +179,12 @@ def main():
             extra = ""
             if dev == "cuda":
                 extra = " peak_mb=%.0f" % (torch.cuda.max_memory_allocated() / 1024 ** 2)
-            print(f"step {step}/{args.steps} loss_ema={loss_ema:.4f}{extra}", flush=True)
+            log(f"step {step}/{args.steps} loss_ema={loss_ema:.4f}{extra}")
+        if args.save_every and (step + 1) % args.save_every == 0:
+            save_both(step, loss_ema)
 
-    torch.save({
-        "ema_state_dict": ema_model.state_dict(),
-        "base": args.base,
-        "steps": args.steps,
-        "batch": args.batch,
-        "lr": args.lr,
-        "ema": args.ema,
-        "ot": bool(args.ot),
-    }, args.out)
-    print(f"saved {args.out} (final loss_ema={loss_ema:.4f})", flush=True)
+    save_both(args.steps - 1, loss_ema)
+    log(f"saved {args.out} (final loss_ema={loss_ema:.4f})")
 
 
 if __name__ == "__main__":

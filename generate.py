@@ -59,7 +59,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=256)
-    ap.add_argument("--ckpt", default="vae.pt",
+    ap.add_argument("--ckpt", default="checkpoint.pt",
                     help="flow checkpoint (Part 2) or vae.pt (Part 1)")
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--steps", type=int, default=200, help="ODE integration steps (Part 2 only)")
