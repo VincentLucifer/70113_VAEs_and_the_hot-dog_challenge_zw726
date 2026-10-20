@@ -1,62 +1,59 @@
 #!/usr/bin/env python3
-"""Part 1 skeleton: your own variational autoencoder.
+"""Part 1: a convolutional VAE trained from scratch, under 1M parameters.
 
-Fill in the parts marked TODO. Nothing here is pretrained -- that is the point of
-Part 1. Expect blurry, blob-like samples; the specification explains why, and an
-honest account of it earns more marks than trying to make it sharp.
+The same body is trained twice (see train_vae.py):
 
+* MNIST, 28x28x1, Bernoulli likelihood, sigmoid output, latent 32.
+* Hot dogs resized to 28x28x3, Gaussian likelihood, tanh output on [-1, 1], latent 10.
+
+Nothing here is pretrained. Blurry hot-dog samples are the expected result.
+
+    python train_vae.py
     python vae_skeleton.py --epochs 60
-
-Trains, saves `vae.pt`, and writes a contact sheet to `vae_samples.png` for your
-model card. Peak memory for the staff reference is 1.35 GB, so this runs on a T4.
 """
-import argparse
-import os
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
-from torchvision import transforms
-from torchvision.utils import save_image
-
-from courseutils import get_dataset
-
-DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 class VAE(nn.Module):
-    """A convolutional VAE for 112x112 RGB images.
+    """Convolutional VAE for 28x28 images.
 
-    The encoder must output TWO things -- a mean and a log-variance -- because
-    it parameterises a distribution q(z|x), not a single code.
+    The encoder parameterises q(z|x) = N(mu, diag(exp(logvar))), so it has two
+    heads rather than a single code. `likelihood` selects the decoder activation:
+    sigmoid for a Bernoulli observation model, tanh for a Gaussian one on [-1, 1].
     """
 
-    def __init__(self, latent_dim=128, base=64):
+    def __init__(self, in_channels=1, latent_dim=32, base=32, likelihood="bernoulli"):
         super().__init__()
+        if likelihood not in ("bernoulli", "gaussian"):
+            raise ValueError("likelihood must be 'bernoulli' or 'gaussian'")
+        self.in_channels = in_channels
         self.latent_dim = latent_dim
+        self.base = base
+        self.likelihood = likelihood
 
-        # 112 -> 56 -> 28 -> 14 -> 7
+        c1, c2, c3 = base, base * 2, base * 4
+        # 28 -> 14 -> 7, then a 3x3 keeps the 7x7 map and adds capacity.
         self.encoder = nn.Sequential(
-            nn.Conv2d(3, base, 4, 2, 1), nn.BatchNorm2d(base), nn.LeakyReLU(0.2),
-            nn.Conv2d(base, base * 2, 4, 2, 1), nn.BatchNorm2d(base * 2), nn.LeakyReLU(0.2),
-            nn.Conv2d(base * 2, base * 4, 4, 2, 1), nn.BatchNorm2d(base * 4), nn.LeakyReLU(0.2),
-            nn.Conv2d(base * 4, base * 8, 4, 2, 1), nn.BatchNorm2d(base * 8), nn.LeakyReLU(0.2),
+            nn.Conv2d(in_channels, c1, 4, 2, 1), nn.BatchNorm2d(c1), nn.LeakyReLU(0.2, inplace=True),
+            nn.Conv2d(c1, c2, 4, 2, 1), nn.BatchNorm2d(c2), nn.LeakyReLU(0.2, inplace=True),
+            nn.Conv2d(c2, c3, 3, 1, 1), nn.BatchNorm2d(c3), nn.LeakyReLU(0.2, inplace=True),
         )
-        self.flat_dim = base * 8 * 7 * 7
+        self.feat_ch = c3
+        self.feat_size = 7
+        self.flat_dim = c3 * 7 * 7
 
-        # TODO (1): two linear heads mapping the flattened encoder output to
-        #           mu and logvar, each of size latent_dim.
-        self.fc_mu = None
-        self.fc_logvar = None
+        self.fc_mu = nn.Linear(self.flat_dim, latent_dim)
+        self.fc_logvar = nn.Linear(self.flat_dim, latent_dim)
 
         self.fc_dec = nn.Linear(latent_dim, self.flat_dim)
-        self.base = base
+        out = nn.Sigmoid() if likelihood == "bernoulli" else nn.Tanh()
         self.decoder = nn.Sequential(
-            nn.ConvTranspose2d(base * 8, base * 4, 4, 2, 1), nn.BatchNorm2d(base * 4), nn.ReLU(),
-            nn.ConvTranspose2d(base * 4, base * 2, 4, 2, 1), nn.BatchNorm2d(base * 2), nn.ReLU(),
-            nn.ConvTranspose2d(base * 2, base, 4, 2, 1), nn.BatchNorm2d(base), nn.ReLU(),
-            nn.ConvTranspose2d(base, 3, 4, 2, 1), nn.Sigmoid(),
+            nn.ConvTranspose2d(c3, c2, 3, 1, 1), nn.BatchNorm2d(c2), nn.ReLU(inplace=True),
+            nn.ConvTranspose2d(c2, c1, 4, 2, 1), nn.BatchNorm2d(c1), nn.ReLU(inplace=True),
+            nn.ConvTranspose2d(c1, in_channels, 4, 2, 1),
+            out,
         )
 
     def encode(self, x):
@@ -64,16 +61,16 @@ class VAE(nn.Module):
         return self.fc_mu(h), self.fc_logvar(h)
 
     def reparameterise(self, mu, logvar):
-        """TODO (2): return a sample from N(mu, exp(logvar)).
+        """Sample z ~ N(mu, exp(logvar)) with a path for the gradient.
 
-        Sampling from the distribution directly would break the gradient. Write
-        it as mu + sigma * eps with eps ~ N(0, I) so that mu and logvar stay
-        differentiable -- this is the reparameterisation trick.
+        z = mu + sigma * eps, eps ~ N(0, I). sigma = exp(0.5 * logvar).
         """
-        raise NotImplementedError
+        std = torch.exp(0.5 * logvar)
+        eps = torch.randn_like(std)
+        return mu + std * eps
 
     def decode(self, z):
-        h = self.fc_dec(z).view(-1, self.base * 8, 7, 7)
+        h = self.fc_dec(z).view(-1, self.feat_ch, self.feat_size, self.feat_size)
         return self.decoder(h)
 
     def forward(self, x):
@@ -81,69 +78,29 @@ class VAE(nn.Module):
         z = self.reparameterise(mu, logvar)
         return self.decode(z), mu, logvar
 
+    def num_parameters(self):
+        return sum(p.numel() for p in self.parameters())
 
-def vae_loss(recon, x, mu, logvar, beta):
-    """TODO (3): the ELBO, as reconstruction + beta * KL.
 
-    Reconstruction: squared error between recon and x, summed over pixels and
-    averaged over the batch.
+def vae_loss(recon, x, mu, logvar, beta, likelihood):
+    """beta-VAE objective: E[log p(x|z)] - beta * KL(q(z|x) || N(0, I)).
 
-    KL: the closed form for a diagonal Gaussian against N(0, I),
-        -0.5 * sum(1 + logvar - mu^2 - exp(logvar))
-    again averaged over the batch.
-
-    Return (total, reconstruction, kl) so you can plot the terms separately --
-    watching them individually is how you diagnose posterior collapse.
+    Bernoulli (MNIST): binary cross-entropy, summed over pixels.
+    Gaussian (hot dogs): squared error, summed over pixels.
+    Both are averaged over the batch. The KL is the closed form for a diagonal
+    Gaussian against N(0, I). Returns (total, reconstruction, kl).
     """
-    raise NotImplementedError
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--epochs", type=int, default=60)
-    ap.add_argument("--batch", type=int, default=128)
-    ap.add_argument("--lr", type=float, default=2e-4)
-    ap.add_argument("--latent-dim", type=int, default=128)
-    ap.add_argument("--beta", type=float, default=1.0)
-    ap.add_argument("--anneal", action="store_true", default=True,
-                    help="ramp beta from 0 (strongly recommended)")
-    ap.add_argument("--out", default="vae.pt")
-    args = ap.parse_args()
-
-    tf = transforms.Compose([transforms.Resize((112, 112)), transforms.ToTensor()])
-    ds = get_dataset("./_data", transform=tf)
-    dl = DataLoader(ds, batch_size=args.batch, shuffle=True, num_workers=2, drop_last=True)
-    print("dataset: %d images on %s" % (len(ds), DEV))
-
-    model = VAE(args.latent_dim).to(DEV)
-    opt = torch.optim.Adam(model.parameters(), lr=args.lr)
-
-    for ep in range(args.epochs):
-        # KL annealing: with the full KL term from step 0 the posterior collapses
-        # to the prior, the decoder ignores z, and every sample looks the same.
-        beta = args.beta * min(1.0, (ep + 1) / max(1, args.epochs // 3)) if args.anneal else args.beta
-        model.train()
-        tot = n = 0
-        for batch in dl:
-            x = (batch[0] if isinstance(batch, (list, tuple)) else batch).to(DEV)
-            recon, mu, logvar = model(x)
-            loss, rec, kl = vae_loss(recon, x, mu, logvar, beta)
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
-            tot += loss.item(); n += 1
-        print("epoch %d/%d loss=%.1f beta=%.2f" % (ep, args.epochs, tot / n, beta), flush=True)
-
-    torch.save({"model": model.state_dict(), "latent_dim": args.latent_dim}, args.out)
-    print("saved %s" % args.out)
-
-    # A contact sheet for your model card. Look at it.
-    model.eval()
-    with torch.no_grad():
-        samples = model.decode(torch.randn(25, args.latent_dim, device=DEV)).cpu()
-    save_image(samples, "vae_samples.png", nrow=5)
-    print("wrote vae_samples.png -- put this in MODEL_CARD_VAE.md")
+    batch = x.size(0)
+    if likelihood == "bernoulli":
+        rec = F.binary_cross_entropy(recon.clamp(1e-6, 1 - 1e-6), x, reduction="sum") / batch
+    elif likelihood == "gaussian":
+        rec = F.mse_loss(recon, x, reduction="sum") / batch
+    else:
+        raise ValueError(likelihood)
+    kl = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp()) / batch
+    return rec + beta * kl, rec, kl
 
 
 if __name__ == "__main__":
-    main()
+    import train_vae
+    train_vae.main()

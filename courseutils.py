@@ -28,7 +28,15 @@ def ensure_utils():
         if n.startswith("icl_dl_cw2_utils") and n != "icl_dl_cw2_utils":
             link = os.path.join(_CACHE, "icl_dl_cw2_utils")
             if not os.path.exists(link):
-                os.symlink(os.path.join(_CACHE, n), link)
+                src = os.path.abspath(os.path.join(_CACHE, n))
+                link = os.path.abspath(link)
+                try:
+                    os.symlink(src, link, target_is_directory=True)
+                except OSError:
+                    # Windows refuses symlinks without Developer Mode. A junction
+                    # points at the same extracted snapshot and needs no privilege.
+                    import subprocess
+                    subprocess.check_call('cmd /c mklink /J "%s" "%s"' % (link, src), shell=True)
     sys.path.insert(0, _CACHE)
 
 
