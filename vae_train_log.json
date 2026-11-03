@@ -1,0 +1,43 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "seed": 0,
+  "stages": [
+    {
+      "stage": "mnist",
+      "parameters": 823425,
+      "in_channels": 1,
+      "latent_dim": 32,
+      "base": 32,
+      "likelihood": "bernoulli",
+      "epochs": 60,
+      "batch": 128,
+      "lr": 0.002,
+      "beta_max": 1.0,
+      "anneal": true,
+      "final_loss": 96.2,
+      "final_reconstruction": 71.0,
+      "final_kl": 25.1,
+      "wall_seconds": 261.0,
+      "peak_gpu_mb": 57.8
+    },
+    {
+      "stage": "hotdog",
+      "parameters": 411479,
+      "in_channels": 3,
+      "latent_dim": 10,
+      "base": 32,
+      "likelihood": "gaussian",
+      "epochs": 60,
+      "batch": 128,
+      "lr": 0.002,
+      "beta_max": 1.0,
+      "anneal": true,
+      "final_loss": 374.99605276925223,
+      "final_reconstruction": 351.55831734793526,
+      "final_kl": 23.437734413146973,
+      "wall_seconds": 39.7,
+      "peak_gpu_mb": 73.5
+    }
+  ]
+}

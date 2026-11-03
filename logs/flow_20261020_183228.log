@@ -1,0 +1,97 @@
+2026-10-20 18:32:28  run log logs/flow_20261020_183228.log
+2026-10-20 18:32:28  training on cuda: steps=60000 batch=256 base=192 ot=True
+2026-10-20 18:32:28  loaded ./_data/sd2_latents_train.pt
+2026-10-20 18:32:28  latents: (9000, 4, 14, 14)
+2026-10-20 18:32:29  unet parameters: 9721604
+2026-10-20 18:32:29  step 0/60000 loss_ema=1.6522 peak_mb=1081
+2026-10-20 18:35:44  step 1000/60000 loss_ema=0.8579 peak_mb=1156
+2026-10-20 18:39:15  saved checkpoint_b192.pt at step 1999
+2026-10-20 18:39:15  step 2000/60000 loss_ema=0.8207 peak_mb=1156
+2026-10-20 18:42:50  step 3000/60000 loss_ema=0.8033 peak_mb=1156
+2026-10-20 18:46:26  saved checkpoint_b192.pt at step 3999
+2026-10-20 18:46:27  step 4000/60000 loss_ema=0.7914 peak_mb=1156
+2026-10-20 18:50:01  step 5000/60000 loss_ema=0.7816 peak_mb=1156
+2026-10-20 18:53:36  saved checkpoint_b192.pt at step 5999
+2026-10-20 18:53:37  step 6000/60000 loss_ema=0.7730 peak_mb=1156
+2026-10-20 18:57:12  step 7000/60000 loss_ema=0.7643 peak_mb=1156
+2026-10-20 19:00:48  saved checkpoint_b192.pt at step 7999
+2026-10-20 19:00:48  step 8000/60000 loss_ema=0.7597 peak_mb=1156
+2026-10-20 19:04:22  step 9000/60000 loss_ema=0.7534 peak_mb=1156
+2026-10-20 19:07:59  saved checkpoint_b192.pt at step 9999
+2026-10-20 19:07:59  step 10000/60000 loss_ema=0.7478 peak_mb=1156
+2026-10-20 19:11:33  step 11000/60000 loss_ema=0.7422 peak_mb=1156
+2026-10-20 19:15:08  saved checkpoint_b192.pt at step 11999
+2026-10-20 19:15:08  step 12000/60000 loss_ema=0.7381 peak_mb=1156
+2026-10-20 19:18:44  step 13000/60000 loss_ema=0.7329 peak_mb=1156
+2026-10-20 19:22:21  saved checkpoint_b192.pt at step 13999
+2026-10-20 19:22:21  step 14000/60000 loss_ema=0.7277 peak_mb=1156
+2026-10-20 19:25:55  step 15000/60000 loss_ema=0.7235 peak_mb=1156
+2026-10-20 19:29:30  saved checkpoint_b192.pt at step 15999
+2026-10-20 19:29:31  step 16000/60000 loss_ema=0.7203 peak_mb=1156
+2026-10-20 19:33:06  step 17000/60000 loss_ema=0.7159 peak_mb=1156
+2026-10-20 19:36:41  saved checkpoint_b192.pt at step 17999
+2026-10-20 19:36:42  step 18000/60000 loss_ema=0.7133 peak_mb=1156
+2026-10-20 19:40:16  step 19000/60000 loss_ema=0.7098 peak_mb=1156
+2026-10-20 19:43:52  saved checkpoint_b192.pt at step 19999
+2026-10-20 19:43:52  step 20000/60000 loss_ema=0.7074 peak_mb=1156
+2026-10-20 19:47:27  step 21000/60000 loss_ema=0.7029 peak_mb=1156
+2026-10-20 19:51:02  saved checkpoint_b192.pt at step 21999
+2026-10-20 19:51:02  step 22000/60000 loss_ema=0.6996 peak_mb=1156
+2026-10-20 19:54:37  step 23000/60000 loss_ema=0.6970 peak_mb=1156
+2026-10-20 19:58:14  saved checkpoint_b192.pt at step 23999
+2026-10-20 19:58:14  step 24000/60000 loss_ema=0.6953 peak_mb=1156
+2026-10-20 20:01:47  step 25000/60000 loss_ema=0.6927 peak_mb=1156
+2026-10-20 20:05:22  saved checkpoint_b192.pt at step 25999
+2026-10-20 20:05:22  step 26000/60000 loss_ema=0.6892 peak_mb=1156
+2026-10-20 20:08:57  step 27000/60000 loss_ema=0.6888 peak_mb=1156
+2026-10-20 20:12:32  saved checkpoint_b192.pt at step 27999
+2026-10-20 20:12:32  step 28000/60000 loss_ema=0.6860 peak_mb=1156
+2026-10-20 20:16:07  step 29000/60000 loss_ema=0.6839 peak_mb=1156
+2026-10-20 20:19:43  saved checkpoint_b192.pt at step 29999
+2026-10-20 20:19:43  step 30000/60000 loss_ema=0.6815 peak_mb=1156
+2026-10-20 20:23:18  step 31000/60000 loss_ema=0.6820 peak_mb=1156
+2026-10-20 20:26:53  saved checkpoint_b192.pt at step 31999
+2026-10-20 20:26:54  step 32000/60000 loss_ema=0.6775 peak_mb=1156
+2026-10-20 20:30:29  step 33000/60000 loss_ema=0.6765 peak_mb=1156
+2026-10-20 20:34:03  saved checkpoint_b192.pt at step 33999
+2026-10-20 20:34:04  step 34000/60000 loss_ema=0.6759 peak_mb=1156
+2026-10-20 20:37:40  step 35000/60000 loss_ema=0.6743 peak_mb=1156
+2026-10-20 20:41:16  saved checkpoint_b192.pt at step 35999
+2026-10-20 20:41:16  step 36000/60000 loss_ema=0.6726 peak_mb=1156
+2026-10-20 20:44:51  step 37000/60000 loss_ema=0.6708 peak_mb=1156
+2026-10-20 20:48:27  saved checkpoint_b192.pt at step 37999
+2026-10-20 20:48:27  step 38000/60000 loss_ema=0.6697 peak_mb=1156
+2026-10-20 20:52:02  step 39000/60000 loss_ema=0.6684 peak_mb=1156
+2026-10-20 20:55:38  saved checkpoint_b192.pt at step 39999
+2026-10-20 20:55:38  step 40000/60000 loss_ema=0.6672 peak_mb=1156
+2026-10-20 20:59:13  step 41000/60000 loss_ema=0.6647 peak_mb=1156
+2026-10-20 21:02:48  saved checkpoint_b192.pt at step 41999
+2026-10-20 21:02:48  step 42000/60000 loss_ema=0.6633 peak_mb=1156
+2026-10-20 21:06:23  step 43000/60000 loss_ema=0.6647 peak_mb=1156
+2026-10-20 21:09:59  saved checkpoint_b192.pt at step 43999
+2026-10-20 21:09:59  step 44000/60000 loss_ema=0.6602 peak_mb=1156
+2026-10-20 21:13:34  step 45000/60000 loss_ema=0.6611 peak_mb=1156
+2026-10-20 21:17:10  saved checkpoint_b192.pt at step 45999
+2026-10-20 21:17:10  step 46000/60000 loss_ema=0.6589 peak_mb=1156
+2026-10-20 21:20:45  step 47000/60000 loss_ema=0.6595 peak_mb=1156
+2026-10-20 21:24:20  saved checkpoint_b192.pt at step 47999
+2026-10-20 21:24:21  step 48000/60000 loss_ema=0.6589 peak_mb=1156
+2026-10-20 21:27:56  step 49000/60000 loss_ema=0.6577 peak_mb=1156
+2026-10-20 21:31:33  saved checkpoint_b192.pt at step 49999
+2026-10-20 21:31:34  step 50000/60000 loss_ema=0.6567 peak_mb=1156
+2026-10-20 21:35:08  step 51000/60000 loss_ema=0.6560 peak_mb=1156
+2026-10-20 21:38:44  saved checkpoint_b192.pt at step 51999
+2026-10-20 21:38:44  step 52000/60000 loss_ema=0.6549 peak_mb=1156
+2026-10-20 21:42:20  step 53000/60000 loss_ema=0.6541 peak_mb=1156
+2026-10-20 21:45:58  saved checkpoint_b192.pt at step 53999
+2026-10-20 21:45:58  step 54000/60000 loss_ema=0.6527 peak_mb=1156
+2026-10-20 21:49:32  step 55000/60000 loss_ema=0.6521 peak_mb=1156
+2026-10-20 21:53:08  saved checkpoint_b192.pt at step 55999
+2026-10-20 21:53:09  step 56000/60000 loss_ema=0.6520 peak_mb=1156
+2026-10-20 21:56:44  step 57000/60000 loss_ema=0.6501 peak_mb=1156
+2026-10-20 22:00:20  saved checkpoint_b192.pt at step 57999
+2026-10-20 22:00:20  step 58000/60000 loss_ema=0.6482 peak_mb=1156
+2026-10-20 22:03:55  step 59000/60000 loss_ema=0.6488 peak_mb=1156
+2026-10-20 22:07:30  saved checkpoint_b192.pt at step 59999
+2026-10-20 22:07:33  saved checkpoint_b192.pt at step 59999
+2026-10-20 22:07:33  saved checkpoint_b192.pt (final loss_ema=0.6464)

@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# The image zip and the extracted JPEGs are re-downloaded by courseutils.
+# Latent caches and the earlier EMAs are in commit da03338. The scored tree
+# keeps one generator EMA plus vae.pt and vae_mnist.pt.
+_data/
+_deps/
+
+*.tmp
+samples/
+out/
+
+checkpoints/**/resume.pt
+checkpoints/**/ema_*.pt
+checkpoints/b128_*/
+checkpoints/b192_*/
+checkpoints/b224_ddpm_60k/
+
+# Do NOT ignore your trained weights: the runner clones this repo at your marked
+# commit and has no other way to get them. If they are too large for git, have
+# generate.py rebuild or fetch them from something committed here.
+
+checkpoints/b512_ddpm_60k/
+
+checkpoints/b336_ddpm_60k/

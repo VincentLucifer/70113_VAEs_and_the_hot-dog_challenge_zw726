@@ -1,0 +1,117 @@
+2026-10-23 19:55:09  run log logs/flow_20261023_195509.log
+2026-10-23 19:55:10  ddpm on cuda: steps=60000 batch=256 base=128 T=1000 schedule=linear pred=eps beta=0.0001->0.02 encode=sample res=224 out=checkpoints/b224_ddpm_60k/resume.pt
+2026-10-23 19:55:12  encoding dataset to latents at 224...
+2026-10-23 19:59:44  saved ./_data/sd2_latents_224_train.pt
+2026-10-23 19:59:44  latents: (9000, 4, 28, 28) mean=0.0272 std=0.8769
+2026-10-23 19:59:44  unet parameters: 6256772
+2026-10-23 19:59:45  step 0/60000 loss_ema=1.2412 peak_mb=7032
+2026-10-23 20:14:13  step 1000/60000 loss_ema=0.1703 peak_mb=7032
+2026-10-23 20:28:41  saved checkpoints/b224_ddpm_60k/resume.pt at step 1999
+2026-10-23 20:28:42  step 2000/60000 loss_ema=0.1563 peak_mb=7032
+2026-10-23 20:43:10  step 3000/60000 loss_ema=0.1522 peak_mb=7032
+2026-10-23 20:57:39  saved checkpoints/b224_ddpm_60k/resume.pt at step 3999
+2026-10-23 20:57:40  step 4000/60000 loss_ema=0.1455 peak_mb=7032
+2026-10-23 21:12:08  step 5000/60000 loss_ema=0.1430 peak_mb=7032
+2026-10-23 21:26:36  saved checkpoints/b224_ddpm_60k/resume.pt at step 5999
+2026-10-23 21:26:37  step 6000/60000 loss_ema=0.1401 peak_mb=7032
+2026-10-23 21:41:04  step 7000/60000 loss_ema=0.1389 peak_mb=7032
+2026-10-23 21:55:31  saved checkpoints/b224_ddpm_60k/resume.pt at step 7999
+2026-10-23 21:55:32  step 8000/60000 loss_ema=0.1406 peak_mb=7032
+2026-10-23 22:10:00  step 9000/60000 loss_ema=0.1379 peak_mb=7032
+2026-10-23 22:24:27  saved checkpoints/b224_ddpm_60k/resume.pt at step 9999
+2026-10-23 22:24:27  saved checkpoints/b224_ddpm_60k/ema_09999.pt
+2026-10-23 22:24:28  step 10000/60000 loss_ema=0.1383 peak_mb=7032
+2026-10-23 22:38:56  step 11000/60000 loss_ema=0.1350 peak_mb=7032
+2026-10-23 22:53:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 11999
+2026-10-23 22:53:23  step 12000/60000 loss_ema=0.1354 peak_mb=7032
+2026-10-23 23:07:52  step 13000/60000 loss_ema=0.1339 peak_mb=7032
+2026-10-23 23:22:20  saved checkpoints/b224_ddpm_60k/resume.pt at step 13999
+2026-10-23 23:22:20  step 14000/60000 loss_ema=0.1345 peak_mb=7032
+2026-10-23 23:36:51  step 15000/60000 loss_ema=0.1332 peak_mb=7032
+2026-10-23 23:51:21  saved checkpoints/b224_ddpm_60k/resume.pt at step 15999
+2026-10-23 23:51:22  step 16000/60000 loss_ema=0.1318 peak_mb=7032
+2026-10-24 00:05:52  step 17000/60000 loss_ema=0.1322 peak_mb=7032
+2026-10-24 00:20:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 17999
+2026-10-24 00:20:23  step 18000/60000 loss_ema=0.1312 peak_mb=7032
+2026-10-24 00:34:54  step 19000/60000 loss_ema=0.1329 peak_mb=7032
+2026-10-24 00:49:23  saved checkpoints/b224_ddpm_60k/resume.pt at step 19999
+2026-10-24 00:49:23  saved checkpoints/b224_ddpm_60k/ema_19999.pt
+2026-10-24 00:49:24  step 20000/60000 loss_ema=0.1320 peak_mb=7032
+2026-10-24 01:03:55  step 21000/60000 loss_ema=0.1321 peak_mb=7032
+2026-10-24 01:18:24  saved checkpoints/b224_ddpm_60k/resume.pt at step 21999
+2026-10-24 01:18:25  step 22000/60000 loss_ema=0.1302 peak_mb=7032
+2026-10-24 01:32:55  step 23000/60000 loss_ema=0.1290 peak_mb=7032
+2026-10-24 01:47:25  saved checkpoints/b224_ddpm_60k/resume.pt at step 23999
+2026-10-24 01:47:25  step 24000/60000 loss_ema=0.1309 peak_mb=7032
+2026-10-24 02:01:55  step 25000/60000 loss_ema=0.1301 peak_mb=7032
+2026-10-24 02:16:24  saved checkpoints/b224_ddpm_60k/resume.pt at step 25999
+2026-10-24 02:16:24  step 26000/60000 loss_ema=0.1319 peak_mb=7032
+2026-10-24 02:30:53  step 27000/60000 loss_ema=0.1302 peak_mb=7032
+2026-10-24 02:45:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 27999
+2026-10-24 02:45:23  step 28000/60000 loss_ema=0.1287 peak_mb=7032
+2026-10-24 02:59:52  step 29000/60000 loss_ema=0.1311 peak_mb=7032
+2026-10-24 03:14:21  saved checkpoints/b224_ddpm_60k/resume.pt at step 29999
+2026-10-24 03:14:21  saved checkpoints/b224_ddpm_60k/ema_29999.pt
+2026-10-24 03:14:22  step 30000/60000 loss_ema=0.1309 peak_mb=7032
+2026-10-24 03:28:51  step 31000/60000 loss_ema=0.1295 peak_mb=7032
+2026-10-24 03:43:20  saved checkpoints/b224_ddpm_60k/resume.pt at step 31999
+2026-10-24 03:43:21  step 32000/60000 loss_ema=0.1297 peak_mb=7032
+2026-10-24 03:57:51  step 33000/60000 loss_ema=0.1297 peak_mb=7032
+2026-10-24 04:12:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 33999
+2026-10-24 04:12:23  step 34000/60000 loss_ema=0.1288 peak_mb=7032
+2026-10-24 04:26:53  step 35000/60000 loss_ema=0.1293 peak_mb=7032
+2026-10-24 04:41:23  saved checkpoints/b224_ddpm_60k/resume.pt at step 35999
+2026-10-24 04:41:24  step 36000/60000 loss_ema=0.1283 peak_mb=7032
+2026-10-24 04:55:54  step 37000/60000 loss_ema=0.1272 peak_mb=7032
+2026-10-24 05:10:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 37999
+2026-10-24 05:10:23  step 38000/60000 loss_ema=0.1284 peak_mb=7032
+2026-10-24 05:24:52  step 39000/60000 loss_ema=0.1278 peak_mb=7032
+2026-10-24 05:39:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 39999
+2026-10-24 05:39:22  saved checkpoints/b224_ddpm_60k/ema_39999.pt
+2026-10-24 05:39:23  step 40000/60000 loss_ema=0.1284 peak_mb=7032
+2026-10-24 05:53:52  step 41000/60000 loss_ema=0.1275 peak_mb=7032
+2026-10-24 06:08:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 41999
+2026-10-24 06:08:22  step 42000/60000 loss_ema=0.1289 peak_mb=7032
+2026-10-24 06:22:52  step 43000/60000 loss_ema=0.1276 peak_mb=7032
+2026-10-24 06:37:21  saved checkpoints/b224_ddpm_60k/resume.pt at step 43999
+2026-10-24 06:37:22  step 44000/60000 loss_ema=0.1284 peak_mb=7032
+2026-10-24 06:51:52  step 45000/60000 loss_ema=0.1256 peak_mb=7032
+2026-10-24 07:06:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 45999
+2026-10-24 07:06:23  step 46000/60000 loss_ema=0.1269 peak_mb=7032
+2026-10-24 07:20:53  step 47000/60000 loss_ema=0.1280 peak_mb=7032
+2026-10-24 07:35:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 47999
+2026-10-24 07:35:23  step 48000/60000 loss_ema=0.1272 peak_mb=7032
+2026-10-24 07:49:52  step 49000/60000 loss_ema=0.1276 peak_mb=7032
+2026-10-24 08:04:22  saved checkpoints/b224_ddpm_60k/resume.pt at step 49999
+2026-10-24 08:04:22  saved checkpoints/b224_ddpm_60k/ema_49999.pt
+2026-10-24 08:04:23  step 50000/60000 loss_ema=0.1268 peak_mb=7032
+2026-10-24 08:18:52  step 51000/60000 loss_ema=0.1279 peak_mb=7032
+2026-10-24 08:33:21  saved checkpoints/b224_ddpm_60k/resume.pt at step 51999
+2026-10-24 08:33:22  step 52000/60000 loss_ema=0.1276 peak_mb=7032
+2026-10-24 08:47:50  step 53000/60000 loss_ema=0.1267 peak_mb=7032
+2026-10-24 09:02:18  saved checkpoints/b224_ddpm_60k/resume.pt at step 53999
+2026-10-24 09:02:19  step 54000/60000 loss_ema=0.1273 peak_mb=7032
+2026-10-24 09:16:47  step 55000/60000 loss_ema=0.1278 peak_mb=7032
+2026-10-24 09:31:14  saved checkpoints/b224_ddpm_60k/resume.pt at step 55999
+2026-10-24 09:31:15  step 56000/60000 loss_ema=0.1269 peak_mb=7032
+2026-10-24 09:45:42  step 57000/60000 loss_ema=0.1269 peak_mb=7032
+2026-10-24 10:00:11  saved checkpoints/b224_ddpm_60k/resume.pt at step 57999
+2026-10-24 10:00:11  step 58000/60000 loss_ema=0.1289 peak_mb=7032
+2026-10-24 10:14:40  step 59000/60000 loss_ema=0.1260 peak_mb=7032
+2026-10-24 10:29:09  saved checkpoints/b224_ddpm_60k/resume.pt at step 59999
+2026-10-24 10:29:09  saved checkpoints/b224_ddpm_60k/ema_59999.pt
+2026-10-24 10:29:11  saved checkpoints/b224_ddpm_60k/resume.pt at step 59999
+2026-10-24 10:29:11  saved checkpoints/b224_ddpm_60k/ema_59999.pt
+2026-10-24 10:29:11  saved checkpoints/b224_ddpm_60k/resume.pt (final loss_ema=0.1255)
+2026-10-24 10:30:40  selfeval sampled ema_09999.pt
+2026-10-24 10:32:07  selfeval sampled ema_19999.pt
+2026-10-24 10:33:35  selfeval sampled ema_29999.pt
+2026-10-24 10:35:02  selfeval sampled ema_39999.pt
+2026-10-24 10:36:29  selfeval sampled ema_49999.pt
+2026-10-24 10:37:57  selfeval sampled ema_59999.pt
+2026-10-24 10:37:58  selfeval ema_09999.pt loss=0.1385 images=64 mean_p=0.2612 best_p=0.9936 dup=0.0000 metric=0.2612
+2026-10-24 10:37:58  selfeval ema_19999.pt loss=0.1320 images=64 mean_p=0.3210 best_p=0.9975 dup=0.0000 metric=0.3210
+2026-10-24 10:37:58  selfeval ema_29999.pt loss=0.1308 images=64 mean_p=0.3399 best_p=0.9914 dup=0.0000 metric=0.3399
+2026-10-24 10:37:58  selfeval ema_39999.pt loss=0.1285 images=64 mean_p=0.3651 best_p=0.9923 dup=0.0000 metric=0.3651
+2026-10-24 10:37:59  selfeval ema_49999.pt loss=0.1266 images=64 mean_p=0.3677 best_p=0.9807 dup=0.0000 metric=0.3677
+2026-10-24 10:37:59  selfeval ema_59999.pt loss=0.1255 images=64 mean_p=0.3720 best_p=0.9640 dup=0.0000 metric=0.3720

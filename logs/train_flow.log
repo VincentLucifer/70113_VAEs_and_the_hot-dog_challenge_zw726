@@ -1,0 +1,96 @@
+training on cuda: steps=60000 batch=256 base=128 ot=True
+loaded ./_data/sd2_latents_train.pt
+latents: (9000, 4, 14, 14)
+unet parameters: 6256772
+step 0/60000 loss_ema=1.9003 peak_mb=1813
+step 1000/60000 loss_ema=0.8609 peak_mb=1862
+saved checkpoint.pt at step 1999
+step 2000/60000 loss_ema=0.8204 peak_mb=1862
+step 3000/60000 loss_ema=0.8001 peak_mb=1862
+saved checkpoint.pt at step 3999
+step 4000/60000 loss_ema=0.7859 peak_mb=1862
+step 5000/60000 loss_ema=0.7746 peak_mb=1862
+saved checkpoint.pt at step 5999
+step 6000/60000 loss_ema=0.7673 peak_mb=1862
+step 7000/60000 loss_ema=0.7597 peak_mb=1862
+saved checkpoint.pt at step 7999
+step 8000/60000 loss_ema=0.7549 peak_mb=1862
+step 9000/60000 loss_ema=0.7503 peak_mb=1862
+saved checkpoint.pt at step 9999
+step 10000/60000 loss_ema=0.7455 peak_mb=1862
+step 11000/60000 loss_ema=0.7417 peak_mb=1862
+saved checkpoint.pt at step 11999
+step 12000/60000 loss_ema=0.7375 peak_mb=1862
+step 13000/60000 loss_ema=0.7364 peak_mb=1862
+saved checkpoint.pt at step 13999
+step 14000/60000 loss_ema=0.7311 peak_mb=1862
+step 15000/60000 loss_ema=0.7289 peak_mb=1862
+saved checkpoint.pt at step 15999
+step 16000/60000 loss_ema=0.7265 peak_mb=1862
+step 17000/60000 loss_ema=0.7250 peak_mb=1862
+saved checkpoint.pt at step 17999
+step 18000/60000 loss_ema=0.7238 peak_mb=1862
+step 19000/60000 loss_ema=0.7212 peak_mb=1862
+saved checkpoint.pt at step 19999
+step 20000/60000 loss_ema=0.7191 peak_mb=1862
+step 21000/60000 loss_ema=0.7178 peak_mb=1862
+saved checkpoint.pt at step 21999
+step 22000/60000 loss_ema=0.7155 peak_mb=1862
+step 23000/60000 loss_ema=0.7135 peak_mb=1862
+saved checkpoint.pt at step 23999
+step 24000/60000 loss_ema=0.7100 peak_mb=1862
+step 25000/60000 loss_ema=0.7093 peak_mb=1862
+saved checkpoint.pt at step 25999
+step 26000/60000 loss_ema=0.7090 peak_mb=1862
+step 27000/60000 loss_ema=0.7068 peak_mb=1862
+saved checkpoint.pt at step 27999
+step 28000/60000 loss_ema=0.7059 peak_mb=1862
+step 29000/60000 loss_ema=0.7037 peak_mb=1862
+saved checkpoint.pt at step 29999
+step 30000/60000 loss_ema=0.7035 peak_mb=1862
+step 31000/60000 loss_ema=0.7015 peak_mb=1862
+saved checkpoint.pt at step 31999
+step 32000/60000 loss_ema=0.7008 peak_mb=1862
+step 33000/60000 loss_ema=0.6965 peak_mb=1862
+saved checkpoint.pt at step 33999
+step 34000/60000 loss_ema=0.6977 peak_mb=1862
+step 35000/60000 loss_ema=0.6963 peak_mb=1862
+saved checkpoint.pt at step 35999
+step 36000/60000 loss_ema=0.6944 peak_mb=1862
+step 37000/60000 loss_ema=0.6945 peak_mb=1862
+saved checkpoint.pt at step 37999
+step 38000/60000 loss_ema=0.6935 peak_mb=1862
+step 39000/60000 loss_ema=0.6926 peak_mb=1862
+saved checkpoint.pt at step 39999
+step 40000/60000 loss_ema=0.6909 peak_mb=1862
+step 41000/60000 loss_ema=0.6898 peak_mb=1862
+saved checkpoint.pt at step 41999
+step 42000/60000 loss_ema=0.6891 peak_mb=1862
+step 43000/60000 loss_ema=0.6888 peak_mb=1862
+saved checkpoint.pt at step 43999
+step 44000/60000 loss_ema=0.6870 peak_mb=1862
+step 45000/60000 loss_ema=0.6869 peak_mb=1862
+saved checkpoint.pt at step 45999
+step 46000/60000 loss_ema=0.6854 peak_mb=1862
+step 47000/60000 loss_ema=0.6848 peak_mb=1862
+saved checkpoint.pt at step 47999
+step 48000/60000 loss_ema=0.6841 peak_mb=1862
+step 49000/60000 loss_ema=0.6825 peak_mb=1862
+saved checkpoint.pt at step 49999
+step 50000/60000 loss_ema=0.6815 peak_mb=1862
+step 51000/60000 loss_ema=0.6812 peak_mb=1862
+saved checkpoint.pt at step 51999
+step 52000/60000 loss_ema=0.6816 peak_mb=1862
+step 53000/60000 loss_ema=0.6801 peak_mb=1862
+saved checkpoint.pt at step 53999
+step 54000/60000 loss_ema=0.6788 peak_mb=1862
+step 55000/60000 loss_ema=0.6782 peak_mb=1862
+saved checkpoint.pt at step 55999
+step 56000/60000 loss_ema=0.6785 peak_mb=1862
+step 57000/60000 loss_ema=0.6783 peak_mb=1862
+saved checkpoint.pt at step 57999
+step 58000/60000 loss_ema=0.6766 peak_mb=1862
+step 59000/60000 loss_ema=0.6764 peak_mb=1862
+saved checkpoint.pt at step 59999
+saved checkpoint.pt at step 59999
+saved checkpoint.pt (final loss_ema=0.6759)

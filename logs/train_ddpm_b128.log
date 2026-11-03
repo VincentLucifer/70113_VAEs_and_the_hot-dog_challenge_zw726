@@ -1,0 +1,129 @@
+2026-10-23 10:46:12  run log logs/flow_20261023_104612.log
+2026-10-23 10:46:12  ddpm on cuda: steps=60000 batch=256 base=128 T=1000 beta=0.0001->0.02 encode=sample out=checkpoints/b128_ddpm_60k/resume.pt
+2026-10-23 10:46:12  loaded ./_data/sd2_latents_train.pt
+2026-10-23 10:46:12  latents: (9000, 4, 14, 14) mean=0.0296 std=0.8246
+2026-10-23 10:46:13  unet parameters: 6256772
+2026-10-23 10:46:14  step 0/60000 loss_ema=1.2650 peak_mb=1813
+2026-10-23 10:50:28  step 1000/60000 loss_ema=0.1800 peak_mb=1862
+2026-10-23 10:54:42  saved checkpoints/b128_ddpm_60k/resume.pt at step 1999
+2026-10-23 10:54:42  step 2000/60000 loss_ema=0.1702 peak_mb=1862
+2026-10-23 10:58:56  step 3000/60000 loss_ema=0.1638 peak_mb=1862
+2026-10-23 11:03:10  saved checkpoints/b128_ddpm_60k/resume.pt at step 3999
+2026-10-23 11:03:10  step 4000/60000 loss_ema=0.1590 peak_mb=1862
+2026-10-23 11:07:24  step 5000/60000 loss_ema=0.1570 peak_mb=1862
+2026-10-23 11:11:38  saved checkpoints/b128_ddpm_60k/resume.pt at step 5999
+2026-10-23 11:11:39  step 6000/60000 loss_ema=0.1556 peak_mb=1862
+2026-10-23 11:15:52  step 7000/60000 loss_ema=0.1527 peak_mb=1862
+2026-10-23 11:20:06  saved checkpoints/b128_ddpm_60k/resume.pt at step 7999
+2026-10-23 11:20:06  step 8000/60000 loss_ema=0.1541 peak_mb=1862
+2026-10-23 11:24:20  step 9000/60000 loss_ema=0.1482 peak_mb=1862
+2026-10-23 11:28:34  saved checkpoints/b128_ddpm_60k/resume.pt at step 9999
+2026-10-23 11:28:34  saved checkpoints/b128_ddpm_60k/ema_09999.pt
+2026-10-23 11:28:34  step 10000/60000 loss_ema=0.1492 peak_mb=1862
+2026-10-23 11:32:48  step 11000/60000 loss_ema=0.1481 peak_mb=1862
+2026-10-23 11:37:02  saved checkpoints/b128_ddpm_60k/resume.pt at step 11999
+2026-10-23 11:37:02  step 12000/60000 loss_ema=0.1474 peak_mb=1862
+2026-10-23 11:41:16  step 13000/60000 loss_ema=0.1458 peak_mb=1862
+2026-10-23 11:45:30  saved checkpoints/b128_ddpm_60k/resume.pt at step 13999
+2026-10-23 11:45:31  step 14000/60000 loss_ema=0.1459 peak_mb=1862
+2026-10-23 11:49:44  step 15000/60000 loss_ema=0.1459 peak_mb=1862
+2026-10-23 11:53:58  saved checkpoints/b128_ddpm_60k/resume.pt at step 15999
+2026-10-23 11:53:59  step 16000/60000 loss_ema=0.1447 peak_mb=1862
+2026-10-23 11:58:12  step 17000/60000 loss_ema=0.1452 peak_mb=1862
+2026-10-23 12:02:27  saved checkpoints/b128_ddpm_60k/resume.pt at step 17999
+2026-10-23 12:02:27  step 18000/60000 loss_ema=0.1448 peak_mb=1862
+2026-10-23 12:06:41  step 19000/60000 loss_ema=0.1416 peak_mb=1862
+2026-10-23 12:10:55  saved checkpoints/b128_ddpm_60k/resume.pt at step 19999
+2026-10-23 12:10:55  saved checkpoints/b128_ddpm_60k/ema_19999.pt
+2026-10-23 12:10:55  step 20000/60000 loss_ema=0.1422 peak_mb=1862
+2026-10-23 12:15:09  step 21000/60000 loss_ema=0.1419 peak_mb=1862
+2026-10-23 12:19:24  saved checkpoints/b128_ddpm_60k/resume.pt at step 21999
+2026-10-23 12:19:24  step 22000/60000 loss_ema=0.1433 peak_mb=1862
+2026-10-23 12:23:38  step 23000/60000 loss_ema=0.1409 peak_mb=1862
+2026-10-23 12:27:52  saved checkpoints/b128_ddpm_60k/resume.pt at step 23999
+2026-10-23 12:27:53  step 24000/60000 loss_ema=0.1422 peak_mb=1862
+2026-10-23 12:32:07  step 25000/60000 loss_ema=0.1407 peak_mb=1862
+2026-10-23 12:36:21  saved checkpoints/b128_ddpm_60k/resume.pt at step 25999
+2026-10-23 12:36:21  step 26000/60000 loss_ema=0.1390 peak_mb=1862
+2026-10-23 12:40:35  step 27000/60000 loss_ema=0.1399 peak_mb=1862
+2026-10-23 12:44:50  saved checkpoints/b128_ddpm_60k/resume.pt at step 27999
+2026-10-23 12:44:50  step 28000/60000 loss_ema=0.1398 peak_mb=1862
+2026-10-23 12:49:04  step 29000/60000 loss_ema=0.1386 peak_mb=1862
+2026-10-23 12:53:19  saved checkpoints/b128_ddpm_60k/resume.pt at step 29999
+2026-10-23 12:53:19  saved checkpoints/b128_ddpm_60k/ema_29999.pt
+2026-10-23 12:53:19  step 30000/60000 loss_ema=0.1389 peak_mb=1862
+2026-10-23 12:57:33  step 31000/60000 loss_ema=0.1383 peak_mb=1862
+2026-10-23 13:01:48  saved checkpoints/b128_ddpm_60k/resume.pt at step 31999
+2026-10-23 13:01:48  step 32000/60000 loss_ema=0.1368 peak_mb=1862
+2026-10-23 13:06:02  step 33000/60000 loss_ema=0.1382 peak_mb=1862
+2026-10-23 13:10:17  saved checkpoints/b128_ddpm_60k/resume.pt at step 33999
+2026-10-23 13:10:17  step 34000/60000 loss_ema=0.1384 peak_mb=1862
+2026-10-23 13:14:31  step 35000/60000 loss_ema=0.1369 peak_mb=1862
+2026-10-23 13:18:45  saved checkpoints/b128_ddpm_60k/resume.pt at step 35999
+2026-10-23 13:18:45  step 36000/60000 loss_ema=0.1369 peak_mb=1862
+2026-10-23 13:22:59  step 37000/60000 loss_ema=0.1379 peak_mb=1862
+2026-10-23 13:27:14  saved checkpoints/b128_ddpm_60k/resume.pt at step 37999
+2026-10-23 13:27:14  step 38000/60000 loss_ema=0.1363 peak_mb=1862
+2026-10-23 13:31:28  step 39000/60000 loss_ema=0.1365 peak_mb=1862
+2026-10-23 13:35:43  saved checkpoints/b128_ddpm_60k/resume.pt at step 39999
+2026-10-23 13:35:43  saved checkpoints/b128_ddpm_60k/ema_39999.pt
+2026-10-23 13:35:43  step 40000/60000 loss_ema=0.1347 peak_mb=1862
+2026-10-23 13:39:57  step 41000/60000 loss_ema=0.1353 peak_mb=1862
+2026-10-23 13:44:12  saved checkpoints/b128_ddpm_60k/resume.pt at step 41999
+2026-10-23 13:44:12  step 42000/60000 loss_ema=0.1355 peak_mb=1862
+2026-10-23 13:48:26  step 43000/60000 loss_ema=0.1345 peak_mb=1862
+2026-10-23 13:52:40  saved checkpoints/b128_ddpm_60k/resume.pt at step 43999
+2026-10-23 13:52:41  step 44000/60000 loss_ema=0.1360 peak_mb=1862
+2026-10-23 13:56:55  step 45000/60000 loss_ema=0.1339 peak_mb=1862
+2026-10-23 14:01:09  saved checkpoints/b128_ddpm_60k/resume.pt at step 45999
+2026-10-23 14:01:09  step 46000/60000 loss_ema=0.1340 peak_mb=1862
+2026-10-23 14:05:23  step 47000/60000 loss_ema=0.1346 peak_mb=1862
+2026-10-23 14:09:38  saved checkpoints/b128_ddpm_60k/resume.pt at step 47999
+2026-10-23 14:09:38  step 48000/60000 loss_ema=0.1348 peak_mb=1862
+2026-10-23 14:13:53  step 49000/60000 loss_ema=0.1343 peak_mb=1862
+2026-10-23 14:18:07  saved checkpoints/b128_ddpm_60k/resume.pt at step 49999
+2026-10-23 14:18:08  saved checkpoints/b128_ddpm_60k/ema_49999.pt
+2026-10-23 14:18:08  step 50000/60000 loss_ema=0.1342 peak_mb=1862
+2026-10-23 14:22:22  step 51000/60000 loss_ema=0.1334 peak_mb=1862
+2026-10-23 14:26:37  saved checkpoints/b128_ddpm_60k/resume.pt at step 51999
+2026-10-23 14:26:37  step 52000/60000 loss_ema=0.1334 peak_mb=1862
+2026-10-23 14:30:51  step 53000/60000 loss_ema=0.1346 peak_mb=1862
+2026-10-23 14:35:06  saved checkpoints/b128_ddpm_60k/resume.pt at step 53999
+2026-10-23 14:35:06  step 54000/60000 loss_ema=0.1326 peak_mb=1862
+2026-10-23 14:39:20  step 55000/60000 loss_ema=0.1326 peak_mb=1862
+2026-10-23 14:43:35  saved checkpoints/b128_ddpm_60k/resume.pt at step 55999
+2026-10-23 14:43:35  step 56000/60000 loss_ema=0.1331 peak_mb=1862
+2026-10-23 14:47:49  step 57000/60000 loss_ema=0.1317 peak_mb=1862
+2026-10-23 14:52:04  saved checkpoints/b128_ddpm_60k/resume.pt at step 57999
+2026-10-23 14:52:04  step 58000/60000 loss_ema=0.1316 peak_mb=1862
+2026-10-23 14:56:18  step 59000/60000 loss_ema=0.1329 peak_mb=1862
+2026-10-23 15:00:33  saved checkpoints/b128_ddpm_60k/resume.pt at step 59999
+2026-10-23 15:00:33  saved checkpoints/b128_ddpm_60k/ema_59999.pt
+2026-10-23 15:00:35  saved checkpoints/b128_ddpm_60k/resume.pt at step 59999
+2026-10-23 15:00:35  saved checkpoints/b128_ddpm_60k/ema_59999.pt
+2026-10-23 15:00:35  saved checkpoints/b128_ddpm_60k/resume.pt (final loss_ema=0.1318)
+Cannot initialize model with low cpu memory usage because `accelerate` was not found in the environment. Defaulting to `low_cpu_mem_usage=False`. It is strongly recommended to install `accelerate` for faster and less memory-intense model loading. You can do so with: 
+```
+pip install accelerate
+```
+.
+/home/azureuser/70113_VAEs_and_the_hot-dog_challenge_zw726/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+VAE safetensors load failed (Unable to load weights from checkpoint file for '/home/azureuser/.cache/huggingface/hub/models--Manojb--stable-diffusion-2-base/snapshots/64bf7b4f10eee35494b38d55c06c0c78cf8b44d0/vae/diffusion_pytorch_model.safetensors' at '/home/azureuser/.cache/huggingface/hub/models--Manojb--stable-diffusion-2-base/snapshots/64bf7b4f10eee35494b38d55c06c0c78cf8b44d0/vae/diffusion_pytorch_model.safetensors'. ); retrying with use_safetensors=False
+Cannot initialize model with low cpu memory usage because `accelerate` was not found in the environment. Defaulting to `low_cpu_mem_usage=False`. It is strongly recommended to install `accelerate` for faster and less memory-intense model loading. You can do so with: 
+```
+pip install accelerate
+```
+.
+2026-10-23 15:01:04  selfeval sampled ema_09999.pt
+2026-10-23 15:01:30  selfeval sampled ema_19999.pt
+2026-10-23 15:01:57  selfeval sampled ema_29999.pt
+2026-10-23 15:02:24  selfeval sampled ema_39999.pt
+2026-10-23 15:02:51  selfeval sampled ema_49999.pt
+2026-10-23 15:03:17  selfeval sampled ema_59999.pt
+2026-10-23 15:03:19  selfeval ema_09999.pt loss=0.1491 images=64 mean_p=0.1510 best_p=0.9131 dup=0.0000 metric=0.1510
+2026-10-23 15:03:19  selfeval ema_19999.pt loss=0.1422 images=64 mean_p=0.2026 best_p=0.9783 dup=0.0000 metric=0.2026
+2026-10-23 15:03:19  selfeval ema_29999.pt loss=0.1388 images=64 mean_p=0.2163 best_p=0.9854 dup=0.0000 metric=0.2163
+2026-10-23 15:03:20  selfeval ema_39999.pt loss=0.1346 images=64 mean_p=0.2200 best_p=0.9949 dup=0.0000 metric=0.2200
+2026-10-23 15:03:20  selfeval ema_49999.pt loss=0.1342 images=64 mean_p=0.2362 best_p=0.9987 dup=0.0000 metric=0.2362
+2026-10-23 15:03:20  selfeval ema_59999.pt loss=0.1318 images=64 mean_p=0.2253 best_p=0.9949 dup=0.0000 metric=0.2253
