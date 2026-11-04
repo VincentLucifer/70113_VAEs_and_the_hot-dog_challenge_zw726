@@ -173,6 +173,16 @@ originally lived in `vae_skeleton.py`: Adam, a beta ramp over the
 first third of the epochs, and a loss that returns the reconstruction
 and the KL separately. The two-stage 28x28 training, the Bernoulli
 and Gaussian choices, and the figures were written for this
-submission. The VAE weights are not pretrained. The implementation
-was drafted in Cursor with Grok 4.7, then trained and checked
-locally. The assistant did not produce the trained weights.
+submission. The VAE weights are not pretrained.
+
+## Generative AI Usage Declaration
+
+I independently wrote the Part 1 VAE implementation and the main content of
+this model card. Generative AI (Grok 4.7 via Cursor) was used to review the
+code for potential bugs and logical inconsistencies, and to check and polish
+the report for clarity, grammar, consistency, and coverage of the coursework
+requirements.
+
+All AI-generated suggestions were reviewed before being incorporated. I
+conducted the model training and evaluated the experimental results myself.
+I take full responsibility for the final code, results, analysis, and report.

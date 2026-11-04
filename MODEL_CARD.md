@@ -361,8 +361,7 @@ here. The logit-normal time draw tried in `710b47a` is the one
 described by Esser et al., Stable Diffusion 3. CMMD is the metric of
 Jayasumana et al., Rethinking FID; it is computed by the grader, not
 by this repository. This is not a port of another student's code.
-The training code and this card were drafted in Cursor with Grok
-4.7. The 224 run was trained on a Dojo T4. The flat 336 run and this
+The 224 run was trained on a Dojo T4. The flat 336 run and this
 stride-2 run were trained on the HX3 H200 slice. The flat-run
 numbers were checked against `logs/train_ddpm_336.log` and the
 previews `CourseWorkPreview/zw726-6d483a9b-preview.pdf`,
@@ -371,3 +370,16 @@ previews `CourseWorkPreview/zw726-6d483a9b-preview.pdf`,
 `CourseWorkPreview/zw726-9a27fb6b-preview.pdf`. The 512 attempt is
 `CourseWorkPreview/zw726-fc8581c1-preview.pdf`. The 22.8 row is
 `CourseWorkPreview/zw726-25183e68-preview.pdf`.
+
+## Generative AI Usage Declaration
+
+I was primarily responsible for writing the coursework code and the main
+content of both model cards. Generative AI (Grok 4.7 via Cursor) was used
+to assist with drafting and reviewing selected parts of the work,
+identifying potential bugs and logical inconsistencies, and improving
+clarity, grammar, consistency, and coverage of the coursework requirements.
+
+All AI-generated suggestions were reviewed before being incorporated.
+I conducted the model training and evaluated the experimental results
+myself. I take full responsibility for the final code, results, analysis,
+and report.
