@@ -5,6 +5,8 @@ venv/
 .DS_Store
 _data/
 _deps/
+logs/
+checkpoint_resume.pt
 # Part 1 weights count toward the final size score and are not used by generate.py.
 vae.pt
 vae_mnist.pt

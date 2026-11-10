@@ -53,7 +53,9 @@ Hot dogs, same layout. Prior samples are also saved as `figures/vae_samples.png`
 
 ## Leaderboard entry
 
-Not submitted yet. After the Part 1 commit is scored, save that row (hash and score) as `figures/leaderboard.png`.
+Part 1 commit `580c25df081e`, scored 2026-10-20. Mean P(hot dog) 0.0054, diversity 0.9600, metric 0.0052, CMMD 6.614, challenge marks **0.0 / 25**, position 74 of 74. That is the expected near-zero score for the scratch VAE.
+
+![Part 1 leaderboard row](figures/leaderboard.png)
 
 ## Analysis
 
