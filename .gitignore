@@ -5,6 +5,9 @@ venv/
 .DS_Store
 _data/
 _deps/
-# Do NOT ignore your trained weights: the runner clones this repo at your marked
-# commit and has no other way to get them. If they are too large for git, have
-# generate.py rebuild or fetch them from something committed here.
+# Part 1 weights count toward the final size score and are not used by generate.py.
+vae.pt
+vae_mnist.pt
+# Do NOT ignore the Part 2 checkpoint: the runner clones this repo at your marked
+# commit and has no other way to get it. If it is too large for git, have
+# generate.py rebuild or fetch it from something committed here.
