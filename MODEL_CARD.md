@@ -27,7 +27,10 @@ necessarily imply saturation. That is an average probability, not a count of cle
 newest stored row for this EMA is `cba5f2f`, scored 09:39 UTC on 3 November 2026: mean P(hot dog)
 0.5274, diversity 1, classifier score 100.0, CMMD 0.7773, distributional score 89.8, geometric mean
 94.76, the same 17.1 MB and efficiency 68.9, 183 seconds, final 90.33, rank 11 of 178, and
-**22.6/25**. The preview's "23/25" is rounded. The generator file is the one scored at 22.8.
+**22.6/25**. The preview's "23/25" is rounded. Those 17.1 MB totals included `vae.pt` and
+`vae_mnist.pt`. This commit drops both and keeps the same EMA. Committed weights fall from 17.1 MB
+to 12.3 MB, efficiency rises from 68.9 to 80.1, and `32d03489` scores **23.0/25** (P 0.5172, CMMD
+0.7636).
 
 ## Design decisions
 
@@ -139,7 +142,7 @@ try both. A forward pass on 4x42x42 returns 4x42x42.
 The checkpoint records `method=ddpm`, `pred=eps`, `schedule=linear`, `latent_size=42`, `res=336`,
 `base=112`, `attn=false`, `down=true`, `batch=256`, `accum=4`, `step=59999`, and a noise-loss EMA of
 0.1261. The stored tensors are float16 and are cast back to float32 on load. The file is 12,937,898
-bytes, about 12.3 MiB. With `vae.pt` and `vae_mnist.pt` the grader counted 17.1 MB.
+bytes, about 12.3 MiB. This commit contains that EMA only. `vae.pt` and `vae_mnist.pt` are omitted.
 
 ## Data
 
@@ -214,11 +217,14 @@ lower flow scores, are not given a row each.
 | `01a9adc` | 224 eps-DDPM, flat, best roll | 0.3521 | 0.798 | 16.7 MB | 19.9 |
 | `9a27fb6b` | 336 eps flat, base 128, best | 0.4328 | 1.024 | 16.7 MB | 20.7 |
 | `25183e68` | 336 eps, stride-2, base 112 | 0.5230 | 0.749 | 17.1 MB | 22.8 |
+| `32d03489` | same EMA, Part 1 weights removed | 0.5172 | 0.764 | 12.3 MB | 23.0 |
 
-Efficiency moved from 69.8 at 16.7 MB to 68.9 at 17.1 MB, because the EMA is about 0.4 MiB larger
-and the two Part 1 VAEs are unchanged. The quality change from 20.7 to 22.8 dominates that factor. A
-float32 copy of a 6.26M network would have been about 25 MB for the UNet alone, the efficiency
-anchor of 50, so the submitted EMA is float16 and the optimiser state is not committed.
+Efficiency on `9a27fb6b` and `25183e68` moved from 69.8 at 16.7 MB to 68.9 at 17.1 MB. The EMA was
+about 0.4 MiB larger, and both commits still included `vae.pt` and `vae_mnist.pt`. Removing those
+two files leaves the 12.3 MiB EMA. Efficiency on `32d03489` is 80.1, and the mark is 23.0/25. The
+quality change from 20.7 to 22.8 dominates that older size gap. A float32 copy of a 6.26M
+network would have been about 25 MB for the UNet alone, the efficiency anchor of 50, so the
+submitted EMA is float16 and the optimiser state is not committed.
 
 The official mean of 0.5230 sits above the 64-image reconstruction figure of 0.501 at 336. The two
 checks use different sample sizes, so this is not a claim that generation has passed the VAE. The
