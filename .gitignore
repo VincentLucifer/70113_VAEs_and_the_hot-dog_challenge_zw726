@@ -4,26 +4,28 @@ __pycache__/
 venv/
 .DS_Store
 
-# The image zip and the extracted JPEGs are re-downloaded by courseutils.
-# Latent caches and the earlier EMAs are in commit da03338. The scored tree
-# keeps one generator EMA plus vae.pt and vae_mnist.pt.
+# Re-downloaded by courseutils.
 _data/
 _deps/
 
+# Local outputs.
 *.tmp
 samples/
 out/
 
+# LabTS preview PDFs. generate.py does not read them.
+CourseWorkPreview/
+
+# Old checkpoints. The scored tree keeps checkpoints/b336_ddpm_down_60k/ema.pt.
+# Do not ignore that file: the runner only has what is committed at the marked commit.
 checkpoints/**/resume.pt
 checkpoints/**/ema_*.pt
 checkpoints/b128_*/
 checkpoints/b192_*/
 checkpoints/b224_ddpm_60k/
-
-# Do NOT ignore your trained weights: the runner clones this repo at your marked
-# commit and has no other way to get them. If they are too large for git, have
-# generate.py rebuild or fetch them from something committed here.
-
 checkpoints/b512_ddpm_60k/
-
 checkpoints/b336_ddpm_60k/
+
+# Part 1 weights. They count toward the efficiency size score, and generate.py does not load them.
+vae.pt
+vae_mnist.pt

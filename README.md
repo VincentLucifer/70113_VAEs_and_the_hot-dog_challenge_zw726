@@ -1,33 +1,41 @@
-English | [中文](README.zh.md)
+# Hot-dog generator
 
-# Latent diffusion for hot-dog images
+COMP 70113 coursework. The specification is `GenAI_Coursework.pdf`. Part 3 runs:
 
-A small latent diffusion model that generates photographs of hot dogs. The generator is an ε-predicting DDPM trained on the latent codes of a frozen Stable Diffusion 2 autoencoder. It was the submitted model for an Imperial generative-modelling coursework.
+```bash
+python generate.py --out DIR --n 1024
+```
 
-![Sixteen samples from the submitted model](figures/ddpm_b336_down_samples.png)
+That command loads `checkpoints/b336_ddpm_down_60k/ema.pt` and writes `hotdog_00000.png` onward. Each file is a 112×112 RGB PNG. The default batch is 64. Do not train inside `generate.py`.
 
-## Result
+The generator is an ε-predicting DDPM on a frozen Stable Diffusion 2 VAE. Images are encoded at 336×336, so the latent is 4×42×42. The UNet has base width 112 and one stride-2 stage, 6,461,044 parameters, stored as float16 and cast to float32 on load. Sampling takes T=1000 ancestral steps, decodes to 336, and resizes to 112. The best official score is 23.0/25 on `32d03489`. The same EMA scored 22.8/25 on `25183e68` and 22.6/25 on `40c3e03`. `MODEL_CARD.md` is the account of that model. `MODEL_CARD_VAE.md` is the separate from-scratch VAE for Part 1.
 
-The course scorer draws 1,024 images at 112×112 and reports a classifier score, a distributional score (CMMD), and a weight-size factor. These weights were scored twice:
+## Weights in the scored tree
 
-| draw | mean P(hot dog) | CMMD | mark |
-|---|---:|---:|---:|
-| `25183e68` | 0.5230 | 0.749 | **22.8 / 25** |
-| `40c3e03` | 0.5197 | — | 22.6 / 25 |
+| file | role |
+|---|---|
+| `checkpoints/b336_ddpm_down_60k/ema.pt` | the generator `generate.py` loads by default |
 
-22.6 and 22.8 are two observed draws of the same weights. They are not a confidence interval. The full write-up is `MODEL_CARD.md`.
+`vae.pt` and `vae_mnist.pt` are not in this submission. They counted toward the efficiency size and `generate.py` does not load them.
 
-## Model
+`figures/leaderboard.png` is the Part 1 leaderboard row for `580c25df`. That path is fixed by the specification.
 
-Training images are resized to 336×336 and encoded to a 4×42×42 latent. The UNet has width 112 and one stride-2 stage, so the middle blocks see a 21×21 map and a skip brings the full-resolution features back. It has 6,461,044 parameters, is stored in float16, and is cast back to float32 to sample. Sampling is the ancestral DDPM sampler for 1,000 steps. The decode is 336×336 and is then resized to 112×112.
+## Layout
 
-The comparison that led here was approximately parameter-matched, not a single-factor ablation. A flat network of width 128 (6.26M parameters) at the same resolution scored 20.7/25: the classifier rose and CMMD got worse. Adding the coarse scale, and narrowing the width to 112 so the file stayed a similar size, moved both of those metrics the useful way. Earlier rectified-flow runs stayed near 16/25. The design notes and the negative results are in `MODEL_CARD.md`.
+| file | role |
+|---|---|
+| `generate.py` | submission entry point |
+| `models.py` | the UNet |
+| `ddpm.py` | linear schedule and ancestral sampler |
+| `train_ddpm.py` | DDPM training |
+| `vae.py` | frozen SD-2 encode and decode |
+| `vae_skeleton.py`, `train_vae.py` | Part 1 VAE |
+| `train_flow_matching.py` | earlier rectified-flow runs, not the submitted generator |
+| `selfeval.py` | local classifier check: `python selfeval.py DIR` |
+| `courseutils.py` | dataset and public classifier |
+| `requirements.txt` | packages beyond the provided PyTorch image |
 
-A separate from-scratch β-VAE, trained on MNIST and then on hot dogs, is described in `MODEL_CARD_VAE.md`. Its hot-dog samples are soft, which is the expected behaviour of squared-error reconstruction at 28×28.
-
-## Run
-
-PyTorch, torchvision, and CUDA are assumed to be installed. Other dependencies are in `requirements.txt`.
+A local check of a small batch is:
 
 ```bash
 pip install -r requirements.txt
@@ -35,15 +43,4 @@ python generate.py --out samples --n 16
 python selfeval.py samples
 ```
 
-`generate.py` loads `checkpoints/b336_ddpm_down_60k/ema.pt` and writes `hotdog_00000.png` onward, each a 112×112 RGB PNG. `selfeval.py` scores a folder with the public hot-dog classifier. The first load of the autoencoder needs the Stable Diffusion 2 VAE weights. If the safetensors file fails to load, `vae.py` retries without them.
-
-## Layout
-
-| path | what it is |
-|---|---|
-| `generate.py` | sampling entry point |
-| `models.py`, `ddpm.py`, `train_ddpm.py` | UNet, ancestral sampler, training |
-| `vae.py` | frozen SD-2 encode and decode |
-| `checkpoints/b336_ddpm_down_60k/ema.pt` | submitted generator |
-| `vae_skeleton.py`, `train_vae.py`, `vae.pt`, `vae_mnist.pt` | the from-scratch VAE |
-| `MODEL_CARD.md`, `MODEL_CARD_VAE.md` | the two write-ups |
+The base image already provides PyTorch, torchvision, and CUDA. The first VAE load needs the cached SD-2 weights. `safetensors` can fail to load that VAE; `vae.py` retries with `use_safetensors=False`.
