@@ -1,19 +1,73 @@
 #!/usr/bin/env python3
-"""Latent DDPM on the same SD-2 cache and the same flat UNet as the flow runs.
+"""Latent DDPM trainer.
 
 The target is either the added noise or the v-prediction target. There is no
 optimal-transport coupling. --res 112 keeps the 4x14x14 latent; --res 224
 encodes a 4x28x28 latent and the sampler resizes the decoded image back to 112.
+The submitted run is the 336 eps model with one downsample.
 """
 import copy
 import os
+import time
 
 import torch
 import torch.nn.functional as F
+from torch.utils.data import DataLoader
+from torchvision import transforms
 
+from courseutils import get_dataset
 from ddpm import make_schedule
 from models import UNet
-from train_flow_matching import load_latents, log, open_run_log
+from vae import encode, load_vae
+
+_RUN_LOG = None
+
+
+def log(msg):
+    """One timestamped line on stdout and, once opened, in this run's own file."""
+    line = time.strftime("%Y-%m-%d %H:%M:%S") + "  " + msg
+    print(line, flush=True)
+    if _RUN_LOG is not None:
+        _RUN_LOG.write(line + "\n")
+        _RUN_LOG.flush()
+
+
+def open_run_log():
+    global _RUN_LOG
+    os.makedirs("logs", exist_ok=True)
+    path = time.strftime("logs/ddpm_%Y%m%d_%H%M%S.log")
+    _RUN_LOG = open(path, "a", buffering=1)
+    log(f"run log {path}")
+    return path
+
+
+def load_latents(args, dev):
+    """Encode the training images once. The cache lets a later run skip the VAE."""
+    if args.latent_cache and os.path.exists(args.latent_cache):
+        lats = torch.load(args.latent_cache, map_location="cpu")
+        log(f"loaded {args.latent_cache}")
+        return lats
+
+    vae = load_vae(dev)
+    res = int(getattr(args, "res", 112))
+    tf = transforms.Compose([transforms.Resize((res, res)), transforms.ToTensor()])
+    ds = get_dataset(args.data_root, transform=tf, split="train")
+    workers = 0 if os.name == "nt" else 2
+    dl = DataLoader(ds, batch_size=args.encode_batch, shuffle=False, num_workers=workers)
+    lats = []
+    log(f"encoding dataset to latents at {res}...")
+    for batch in dl:
+        x = batch[0] if isinstance(batch, (list, tuple)) else batch
+        lats.append(encode(vae, x.to(dev), mode=args.encode).cpu())
+    lats = torch.cat(lats)
+    del vae
+    if dev == "cuda":
+        torch.cuda.empty_cache()
+    if args.latent_cache:
+        os.makedirs(os.path.dirname(args.latent_cache) or ".", exist_ok=True)
+        torch.save(lats, args.latent_cache)
+        log(f"saved {args.latent_cache}")
+    return lats
 
 
 def evaluate_snapshots(snap_dir, dev, n=64):

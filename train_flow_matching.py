@@ -7,7 +7,8 @@ checkpoint that `generate.py` loads. Runs within the T4 / H200-slice budget.
 Rectified flow:
   z_t = (1-t)*z_data + t*z_noise ,   target velocity = z_noise - z_data
   loss = || v_theta(z_t, t) - (z_noise - z_data) ||^2
-Sampling (in generate.py): integrate the ODE from noise (t=1) to data (t=0).
+Snapshot evaluation below integrates the ODE from noise (t=1) to data (t=0).
+The scored generate.py no longer loads these checkpoints.
 
 The staff reference that peaks near 5 GB is this command, unchanged:
 
@@ -29,7 +30,7 @@ from torchvision import transforms
 
 from courseutils import get_dataset
 from models import UNet
-from vae import decode, encode, load_vae  # noqa: F401 (decode used by generate.py)
+from vae import decode, encode, load_vae
 
 
 def ot_pair(z0, z1):
@@ -45,6 +46,20 @@ def ot_pair(z0, z1):
 _RUN_LOG = None
 
 
+@torch.no_grad()
+def sample(model, vae, n, steps, dev):
+    """Rectified-flow sampler for an older 4x14x14 checkpoint. generate.py does not call it."""
+    z = torch.randn(n, 4, 14, 14, device=dev)
+    ts = torch.linspace(1.0, 0.0, steps + 1, device=dev)
+    for i in range(steps):
+        t = ts[i].expand(n)
+        dt = ts[i] - ts[i + 1]
+        v1 = model(z, t)
+        v2 = model(z - v1 * dt, ts[i + 1].expand(n))
+        z = z - 0.5 * (v1 + v2) * dt
+    return decode(vae, z)
+
+
 def evaluate_snapshots(snap_dir, dev, n=64, steps=200):
     """After training, sample each EMA snapshot and write the public-classifier score to the log."""
     import gc
@@ -53,7 +68,6 @@ def evaluate_snapshots(snap_dir, dev, n=64, steps=200):
     import torch
     from torchvision.utils import save_image
 
-    from generate import sample
     from selfeval import score_folder
     from vae import load_vae
 

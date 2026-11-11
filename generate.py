@@ -5,10 +5,11 @@ CONTRACT (the challenge runner calls exactly this):
     python generate.py --out /output --n 1024
 It must write `--n` RGB PNG images into `--out`, with no network access at run time.
 
-The default checkpoint is the 336 ε-DDPM EMA. Sampling uses the saved latent
-size, 42, for T=1000, decodes with the frozen SD-2 VAE, and resizes to 112×112.
-Part 1 vae.pt still draws the scratch VAE at 28×28 and upsamples. An older flow
-checkpoint, if one is passed explicitly, integrates its ODE on a 14×14 latent.
+The default checkpoint is checkpoints/b336_ddpm_down_60k/ema.pt, the 336 eps-DDPM
+EMA. Sampling uses the saved latent size, 42, for T=1000, decodes with the frozen
+SD-2 VAE, and resizes to 112x112. vae.pt and vae_mnist.pt are not in this
+repository. A Part 1 checkpoint can still be passed with --ckpt; it draws the
+scratch VAE at 28x28 and upsamples to 112.
 """
 import argparse
 import os
@@ -18,7 +19,7 @@ import torch.nn.functional as F
 
 from ddpm import sample_ddpm
 from models import UNet
-from vae import decode, load_vae
+from vae import load_vae
 from vae_skeleton import VAE
 
 
@@ -44,28 +45,13 @@ def load_part1(ck, dev):
     return model
 
 
-@torch.no_grad()
-def sample(model, vae, n, steps, dev):
-    """Rectified-flow sampler for an older 4×14×14 checkpoint. The default EMA does not use it."""
-    z = torch.randn(n, 4, 14, 14, device=dev)
-    ts = torch.linspace(1.0, 0.0, steps + 1, device=dev)
-    for i in range(steps):                                  # Heun (2nd-order) ODE step
-        t = ts[i].expand(n)
-        dt = ts[i] - ts[i + 1]
-        v1 = model(z, t)
-        v2 = model(z - v1 * dt, ts[i + 1].expand(n))
-        z = z - 0.5 * (v1 + v2) * dt
-    return decode(vae, z)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=256)
     ap.add_argument("--ckpt", default="checkpoints/b336_ddpm_down_60k/ema.pt",
-                    help="Part 2 EMA, or vae.pt for the Part 1 hot-dog VAE")
+                    help="submitted DDPM EMA; a Part 1 state dict also works, but those weights are not in this repository")
     ap.add_argument("--batch", type=int, default=64)
-    ap.add_argument("--steps", type=int, default=200, help="ODE steps for a flow checkpoint. The default DDPM EMA ignores this.")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
@@ -83,19 +69,19 @@ def main():
         model.load_state_dict(state)
         vae = load_vae(dev)
 
+        if ck.get("method") != "ddpm":
+            raise SystemExit("generate.py samples the submitted DDPM checkpoint")
+
         def draw(k):
-            if ck.get("method") == "ddpm":
-                imgs = sample_ddpm(
-                    model, vae, k, dev,
-                    T=int(ck.get("T", 1000)),
-                    beta_start=float(ck.get("beta_start", 1e-4)),
-                    beta_end=float(ck.get("beta_end", 0.02)),
-                    schedule=ck.get("schedule", "linear"),
-                    pred=ck.get("pred", "eps"),
-                    size=int(ck.get("latent_size", 14)),
-                )
-            else:
-                imgs = sample(model, vae, k, args.steps, dev)
+            imgs = sample_ddpm(
+                model, vae, k, dev,
+                T=int(ck.get("T", 1000)),
+                beta_start=float(ck.get("beta_start", 1e-4)),
+                beta_end=float(ck.get("beta_end", 0.02)),
+                schedule=ck.get("schedule", "linear"),
+                pred=ck.get("pred", "eps"),
+                size=int(ck.get("latent_size", 14)),
+            )
             if imgs.shape[-2] != 112 or imgs.shape[-1] != 112:
                 imgs = F.interpolate(imgs, size=(112, 112), mode="bilinear", align_corners=False)
             return imgs.clamp(0, 1)
