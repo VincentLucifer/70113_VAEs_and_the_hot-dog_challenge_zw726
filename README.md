@@ -48,3 +48,7 @@ python selfeval.py samples
 ```
 
 The base image already provides PyTorch, torchvision, and CUDA. The first VAE load needs the cached SD-2 weights. `safetensors` can fail to load that VAE; `vae.py` retries with `use_safetensors=False`.
+
+## Reports
+
+Final submission preview: [zw726-13b9c3be-preview.pdf](reports/zw726-13b9c3be-preview.pdf).

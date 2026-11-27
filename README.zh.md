@@ -49,3 +49,7 @@ python selfeval.py samples
 | `vae_skeleton.py`、`train_vae.py` | 从零训练的 VAE |
 | `vae.pt`、`vae_mnist.pt` | Part 1 热狗和 MNIST VAE 权重 |
 | [MODEL_CARD.md](MODEL_CARD.md)、[MODEL_CARD_VAE.md](MODEL_CARD_VAE.md) | 两份说明 |
+
+## 报告
+
+最终提交预览报告：[zw726-13b9c3be-preview.pdf](reports/zw726-13b9c3be-preview.pdf)。
