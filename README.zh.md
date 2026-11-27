@@ -1,4 +1,4 @@
-[English](README.md) | 中文
+[English](README.md) | 简体中文
 
 # 热狗图像的潜变量扩散模型
 
@@ -16,15 +16,15 @@
 | `25183e68` | 0.5230 | 0.749 | 17.1 MB | 22.8 / 25 |
 | `40c3e03` | 0.5197 | — | 17.1 MB | 22.6 / 25 |
 
-23.0 和 22.8 是同一份生成器。22.8 那次还带着两个 Part 1 的 VAE 文件。完整说明在 `MODEL_CARD.md`。
+23.0 和 22.8 是同一份生成器。22.8 那次还带着两个 Part 1 的 VAE 文件。完整说明在 [MODEL_CARD.md](MODEL_CARD.md)。
 
 ## 模型
 
 训练图缩放到 336×336，编码成 4×42×42 的潜变量。UNet 宽度为 112，有一层步长为 2 的下采样，中间层看 21×21 的特征图，再通过跳连把全分辨率特征接回来。参数量 6,461,044，以 float16 保存，采样前转回 float32。采样是 1000 步的 ancestral DDPM。解码得到 336×336，再缩放到 112×112。
 
-选这个结构时做的是近似参数量匹配，不是严格的单变量消融。同样分辨率下，宽度 128 的平坦网络（626 万参数）得分 20.7/25：分类器上升，CMMD 变差。加上这一层粗尺度，并把宽度收到 112 以维持相近的文件大小之后，两项指标一起变好。更早的 rectified flow 停在大约 16/25。设计理由和负面结果写在 `MODEL_CARD.md`。
+选这个结构时做的是近似参数量匹配，不是严格的单变量消融。同样分辨率下，宽度 128 的平坦网络（626 万参数）得分 20.7/25：分类器上升，CMMD 变差。加上这一层粗尺度，并把宽度收到 112 以维持相近的文件大小之后，两项指标一起变好。更早的 rectified flow 停在大约 16/25。设计理由和负面结果写在 [MODEL_CARD.md](MODEL_CARD.md)。
 
-另一部分是从零训练的 β-VAE，先在 MNIST 上、再在热狗上，说明见 `MODEL_CARD_VAE.md`。热狗样本是糊的，这是 28×28 上平方误差重建的预期表现。
+另一部分是从零训练的 β-VAE，先在 MNIST 上、再在热狗上，说明见 [MODEL_CARD_VAE.md](MODEL_CARD_VAE.md)。热狗样本是糊的，这是 28×28 上平方误差重建的预期表现。
 
 ## 运行
 
@@ -47,4 +47,4 @@ python selfeval.py samples
 | `vae.py` | 冻结的 SD-2 编码和解码 |
 | `checkpoints/b336_ddpm_down_60k/ema.pt` | 提交的生成器 |
 | `vae_skeleton.py`、`train_vae.py` | 从零训练的 VAE。权重不在当前这棵树里 |
-| `MODEL_CARD.md`、`MODEL_CARD_VAE.md` | 两份说明 |
+| [MODEL_CARD.md](MODEL_CARD.md)、[MODEL_CARD_VAE.md](MODEL_CARD_VAE.md) | 两份说明 |
