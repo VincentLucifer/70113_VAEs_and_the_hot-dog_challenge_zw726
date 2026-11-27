@@ -12,13 +12,15 @@ That command loads `checkpoints/b336_ddpm_down_60k/ema.pt` and writes `hotdog_00
 
 The generator is an ε-predicting DDPM on a frozen Stable Diffusion 2 VAE. Images are encoded at 336×336, so the latent is 4×42×42. The UNet has base width 112 and one stride-2 stage, 6,461,044 parameters, stored as float16 and cast to float32 on load. Sampling takes T=1000 ancestral steps, decodes to 336, and resizes to 112. The best official score is 23.0/25 on `32d03489`. The same EMA scored 22.8/25 on `25183e68` and 22.6/25 on `40c3e03`. [MODEL_CARD.md](MODEL_CARD.md) is the account of that model. [MODEL_CARD_VAE.md](MODEL_CARD_VAE.md) is the separate from-scratch VAE for Part 1.
 
-## Weights in the scored tree
+## Weights in this repository
 
 | file | role |
 |---|---|
 | `checkpoints/b336_ddpm_down_60k/ema.pt` | the generator `generate.py` loads by default |
+| `vae.pt` | Part 1 hot-dog VAE |
+| `vae_mnist.pt` | Part 1 MNIST VAE |
 
-`vae.pt` and `vae_mnist.pt` are not in this submission. They counted toward the efficiency size and `generate.py` does not load them.
+`vae.pt` and `vae_mnist.pt` are restored here for completeness. The historical 23.0/25 submission omitted both files to reduce the weights counted by the efficiency score. That result applies to the historical submission, not this restored archive. The default DDPM generator does not load the Part 1 weights; select them explicitly with `--ckpt vae.pt` or `--ckpt vae_mnist.pt`.
 
 `figures/leaderboard.png` is the Part 1 leaderboard row for `580c25df`. That path is fixed by the specification.
 

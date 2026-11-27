@@ -5,6 +5,10 @@
 efficiency 80.1. The same EMA scored 22.8/25 on `25183e68` while `vae.pt` and `vae_mnist.pt` were
 still committed.
 
+This GitHub archive restores `vae.pt` and `vae_mnist.pt` for completeness. The 23.0/25 result
+belongs to the historical submission without those files; this restored tree has not been rescored.
+The default DDPM generator still loads only its EMA and the frozen SD-2 VAE.
+
 ## Method and encoder
 
 The method is an eps-predicting DDPM. The encoder is the frozen Stable Diffusion 2 VAE
@@ -33,7 +37,8 @@ attention and downsampling together, so this run did not try both. A forward pas
 The checkpoint records `method=ddpm`, `pred=eps`, `schedule=linear`, `latent_size=42`, `res=336`,
 `base=112`, `attn=false`, `down=true`, `batch=256`, `accum=4`, `step=59999`, and a noise-loss EMA of
 0.1261. The stored tensors are float16 and are cast back to float32 on load. The file is 12,937,898
-bytes, about 12.3 MiB. This commit contains that EMA only. `vae.pt` and `vae_mnist.pt` are omitted.
+bytes, about 12.3 MiB. The historical 23.0/25 submission contained that EMA only and omitted
+`vae.pt` and `vae_mnist.pt`; both Part 1 checkpoints are restored in this GitHub archive.
 
 ## Data
 
@@ -226,8 +231,8 @@ did not approach that figure.
 ### Part 1 weights removed
 
 `25183e68` still included `vae.pt` and `vae_mnist.pt`: mean P(hot dog) 0.5230, CMMD 0.7490, 17.1 MB,
-efficiency 68.9, mark 22.8/25. `cba5f2f` is the same size and efficiency, mark 22.6/25. This
-submission drops both files and keeps the same EMA. Committed weights fall to 12.3 MB, efficiency
+efficiency 68.9, mark 22.8/25. `cba5f2f` is the same size and efficiency, mark 22.6/25. The
+historical 23.0/25 submission dropped both files and kept the same EMA. Committed weights fall to 12.3 MB, efficiency
 rises to 80.1, and `32d03489` scores **23.0/25** (P 0.5172, CMMD 0.7636). On this draw both the
 classifier mean and CMMD are slightly worse than on `25183e68`. The higher mark is the efficiency
 term.

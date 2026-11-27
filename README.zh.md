@@ -16,7 +16,7 @@
 | `25183e68` | 0.5230 | 0.749 | 17.1 MB | 22.8 / 25 |
 | `40c3e03` | 0.5197 | — | 17.1 MB | 22.6 / 25 |
 
-23.0 和 22.8 是同一份生成器。22.8 那次还带着两个 Part 1 的 VAE 文件。完整说明在 [MODEL_CARD.md](MODEL_CARD.md)。
+23.0 和 22.8 是同一份生成器。22.8 那次还带着两个 Part 1 的 VAE 文件。GitHub 当前版本已恢复 `vae.pt`（热狗 VAE）和 `vae_mnist.pt`（MNIST VAE），方便保留完整作业；23.0/25 是当时移除这两个文件后的历史提交成绩，不代表恢复权重后的版本已重新评分。完整说明在 [MODEL_CARD.md](MODEL_CARD.md)。
 
 ## 模型
 
@@ -36,7 +36,7 @@ python generate.py --out samples --n 16
 python selfeval.py samples
 ```
 
-`generate.py` 加载 `checkpoints/b336_ddpm_down_60k/ema.pt`，写出 `hotdog_00000.png` 起的 112×112 RGB PNG。`selfeval.py` 用公开的热狗分类器给一个文件夹打分。第一次加载自编码器需要 Stable Diffusion 2 的 VAE 权重。如果 safetensors 加载失败，`vae.py` 会改用不带 safetensors 的方式再试一次。
+`generate.py` 默认加载 `checkpoints/b336_ddpm_down_60k/ema.pt`；如需使用 Part 1 VAE，可加上 `--ckpt vae.pt` 或 `--ckpt vae_mnist.pt`。默认命令写出 `hotdog_00000.png` 起的 112×112 RGB PNG。`selfeval.py` 用公开的热狗分类器给一个文件夹打分。第一次加载自编码器需要 Stable Diffusion 2 的 VAE 权重。如果 safetensors 加载失败，`vae.py` 会改用不带 safetensors 的方式再试一次。
 
 ## 文件
 
@@ -46,5 +46,6 @@ python selfeval.py samples
 | `models.py`、`ddpm.py`、`train_ddpm.py` | UNet、ancestral 采样、训练 |
 | `vae.py` | 冻结的 SD-2 编码和解码 |
 | `checkpoints/b336_ddpm_down_60k/ema.pt` | 提交的生成器 |
-| `vae_skeleton.py`、`train_vae.py` | 从零训练的 VAE。权重不在当前这棵树里 |
+| `vae_skeleton.py`、`train_vae.py` | 从零训练的 VAE |
+| `vae.pt`、`vae_mnist.pt` | Part 1 热狗和 MNIST VAE 权重 |
 | [MODEL_CARD.md](MODEL_CARD.md)、[MODEL_CARD_VAE.md](MODEL_CARD_VAE.md) | 两份说明 |

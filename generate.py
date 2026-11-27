@@ -7,8 +7,8 @@ It must write `--n` RGB PNG images into `--out`, with no network access at run t
 
 The default checkpoint is checkpoints/b336_ddpm_down_60k/ema.pt, the 336 eps-DDPM
 EMA. Sampling uses the saved latent size, 42, for T=1000, decodes with the frozen
-SD-2 VAE, and resizes to 112x112. vae.pt and vae_mnist.pt are not in this
-repository. A Part 1 checkpoint can still be passed with --ckpt; it draws the
+SD-2 VAE, and resizes to 112x112. vae.pt and vae_mnist.pt are included here
+for completeness. A Part 1 checkpoint can be passed with --ckpt; it draws the
 scratch VAE at 28x28 and upsamples to 112.
 """
 import argparse
@@ -50,7 +50,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=256)
     ap.add_argument("--ckpt", default="checkpoints/b336_ddpm_down_60k/ema.pt",
-                    help="submitted DDPM EMA; a Part 1 state dict also works, but those weights are not in this repository")
+                    help="submitted DDPM EMA by default; use --ckpt vae.pt or --ckpt vae_mnist.pt for a Part 1 VAE")
     ap.add_argument("--batch", type=int, default=64)
     args = ap.parse_args()
 

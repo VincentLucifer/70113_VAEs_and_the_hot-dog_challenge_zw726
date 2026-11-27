@@ -26,6 +26,4 @@ checkpoints/b224_ddpm_60k/
 checkpoints/b512_ddpm_60k/
 checkpoints/b336_ddpm_60k/
 
-# Part 1 weights. They count toward the efficiency size score, and generate.py does not load them.
-vae.pt
-vae_mnist.pt
+# Part 1 weights vae.pt and vae_mnist.pt are tracked in this GitHub archive.
