@@ -2,6 +2,8 @@ English | [简体中文](README.zh.md)
 
 # Hot-dog generator
 
+**Coursework grade 97/100** · **Best Hot-dog Challenge score [23.2/25](reports/zw726-13b9c3be-preview.pdf)** (`13b9c3be`)
+
 COMP 70113 coursework. The specification is `GenAI_Coursework.pdf`. Part 3 runs:
 
 ```bash
@@ -10,7 +12,7 @@ python generate.py --out DIR --n 1024
 
 That command loads `checkpoints/b336_ddpm_down_60k/ema.pt` and writes `hotdog_00000.png` onward. Each file is a 112×112 RGB PNG. The default batch is 64. Do not train inside `generate.py`.
 
-The generator is an ε-predicting DDPM on a frozen Stable Diffusion 2 VAE. Images are encoded at 336×336, so the latent is 4×42×42. The UNet has base width 112 and one stride-2 stage, 6,461,044 parameters, stored as float16 and cast to float32 on load. Sampling takes T=1000 ancestral steps, decodes to 336, and resizes to 112. The best official score is 23.0/25 on `32d03489`. The same EMA scored 22.8/25 on `25183e68` and 22.6/25 on `40c3e03`. [MODEL_CARD.md](MODEL_CARD.md) is the account of that model. [MODEL_CARD_VAE.md](MODEL_CARD_VAE.md) is the separate from-scratch VAE for Part 1.
+The generator is an ε-predicting DDPM on a frozen Stable Diffusion 2 VAE. Images are encoded at 336×336, so the latent is 4×42×42. The UNet has base width 112 and one stride-2 stage, 6,461,044 parameters, stored as float16 and cast to float32 on load. Sampling takes T=1000 ancestral steps, decodes to 336, and resizes to 112. Earlier submissions scored 23.0/25 on `32d03489`, 22.8/25 on `25183e68` and 22.6/25 on `40c3e03`. [MODEL_CARD.md](MODEL_CARD.md) is the account of that model. [MODEL_CARD_VAE.md](MODEL_CARD_VAE.md) is the separate from-scratch VAE for Part 1.
 
 ## Weights in this repository
 
