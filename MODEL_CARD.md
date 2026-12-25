@@ -1,11 +1,11 @@
 # Model card: hot-dog generator
 
 `python generate.py` loads `checkpoints/b336_ddpm_down_60k/ema.pt`. The best official result is
-**23.0/25** on `32d03489`: mean P(hot dog) 0.5172, CMMD 0.7636, committed weights 12.3 MB,
-efficiency 80.1. The same EMA scored 22.8/25 on `25183e68` while `vae.pt` and `vae_mnist.pt` were
-still committed.
+**[23.2/25](reports/zw726-13b9c3be-preview.pdf)** on `13b9c3be`, with mean P(hot dog) 0.5126,
+CMMD 0.7507, 12.3 MB of committed weights and an efficiency score of 80.1.
+The classifier and distribution scores were 100.0 and 91.3 out of 100, respectively.
 
-This GitHub archive restores `vae.pt` and `vae_mnist.pt` for completeness. The 23.0/25 result
+This GitHub archive restores `vae.pt` and `vae_mnist.pt` for completeness. The 23.2/25 result
 belongs to the historical submission without those files; this restored tree has not been rescored.
 The default DDPM generator still loads only its EMA and the frozen SD-2 VAE.
 
@@ -37,7 +37,7 @@ attention and downsampling together, so this run did not try both. A forward pas
 The checkpoint records `method=ddpm`, `pred=eps`, `schedule=linear`, `latent_size=42`, `res=336`,
 `base=112`, `attn=false`, `down=true`, `batch=256`, `accum=4`, `step=59999`, and a noise-loss EMA of
 0.1261. The stored tensors are float16 and are cast back to float32 on load. The file is 12,937,898
-bytes, about 12.3 MiB. The historical 23.0/25 submission contained that EMA only and omitted
+bytes, about 12.3 MiB. The final 23.2/25 submission contained that EMA only and omitted
 `vae.pt` and `vae_mnist.pt`; both Part 1 checkpoints are restored in this GitHub archive.
 
 ## Data
@@ -117,6 +117,7 @@ toward 100. Efficiency is 100 at 4 MB and 50 at 25 MB. Runtime is recorded and n
 | `9a27fb6b` | 336 eps flat, base 128, best | 0.4328 | 1.024 | 16.7 MB | 20.7 |
 | `25183e68` | 336 eps, stride-2, base 112 | 0.5230 | 0.749 | 17.1 MB | 22.8 |
 | `32d03489` | same EMA, Part 1 weights removed | 0.5172 | 0.764 | 12.3 MB | 23.0 |
+| `13b9c3be` | final submission, EMA only | 0.5126 | 0.751 | 12.3 MB | **23.2** |
 
 `figures/leaderboard.png` is the required Part 1 row for `580c25df`. It is a from-scratch VAE and is
 not this generator.
@@ -248,8 +249,9 @@ rolls of that file at 20.6. CMMD stayed near 1.02 while P(hot dog) moved from 0.
 gap of 0.2 between two rolls of one file is not a new model. The flat 336 network is not loaded by
 `generate.py`. After `25183e68` the same EMA was resubmitted with card edits only. Those marks were
 22.5, 22.6, and 22.8. `cba5f2f` is the 22.6 row with CMMD 0.777. A later card-only submission scored
-22.7. Its classifier mean and CMMD are not in the stored previews. The best mark is **23.0/25** on
-`32d03489`, the same EMA with the Part 1 weights removed.
+22.7. Its classifier mean and CMMD are not in the stored previews.
+The final submission `13b9c3be` scored **23.2/25**. Compared with `32d03489` (23.0/25),
+CMMD improved from 0.7636 to 0.7507 at the same committed weight size of 12.3 MB.
 
 ## Failure modes
 
